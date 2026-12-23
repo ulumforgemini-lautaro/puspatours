@@ -1,0 +1,197 @@
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/dm-serif-display-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/dm-serif-display-italic-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-secondary-50 font-sans text-secondary-800 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-primary-950;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2E6A4F;
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #BCDCC8;
+  }
+
+  input[type='date'] {
+    color-scheme: light;
+    position: relative;
+  }
+
+  /* Sembunyikan ikon kalender bawaan agar tidak dobel dengan ikon planner. */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.24em] sm:text-xs;
+  }
+
+  .eyebrow-dot::before {
+    content: '';
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-current;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold leading-none transition duration-300 ease-out;
+  }
+
+  .btn .icon-arrow {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  .btn:hover .icon-arrow {
+    transform: translateX(3px);
+  }
+
+  .btn-primary {
+    @apply bg-primary-700 text-white shadow-[0_16px_36px_-18px_rgba(39,85,64,0.9)] hover:bg-primary-600;
+  }
+
+  .btn-cream {
+    @apply bg-secondary-50 text-primary-950 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.55)] hover:bg-white;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/25 bg-white/5 text-white backdrop-blur-sm hover:border-white/45 hover:bg-white/10;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2.5 text-sm font-semibold text-secondary-800 transition duration-200 hover:bg-white hover:text-primary-800 lg:px-5;
+  }
+
+  .nav-link.is-active {
+    @apply bg-white text-primary-800 shadow-sm;
+  }
+
+  .detail-label {
+    @apply text-[11px] font-bold uppercase tracking-[0.18em] text-secondary-600;
+  }
+
+  .placeholder-token {
+    @apply inline-flex max-w-full items-center rounded-lg border border-dashed border-primary-300 bg-primary-50 px-2.5 py-1 text-left text-xs font-semibold leading-snug text-primary-800;
+  }
+
+  .placeholder-token-dark {
+    @apply border-primary-300/40 bg-white/5 text-primary-100;
+  }
+
+  .toast {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease,
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+/* Reveal on scroll: hanya geser halus agar konten tetap terbaca dan kontras tidak berubah. */
+.js [data-reveal] {
+  transform: translateY(20px);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
