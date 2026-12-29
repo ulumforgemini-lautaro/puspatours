@@ -6,7 +6,7 @@
    * Ganti nilai bertanda [ISI: ...] dengan data bisnis yang sebenarnya.
    */
   const config = Object.freeze({
-    // Nama brand untuk logo teks, footer, dan copyright. asd
+    // Nama brand untuk logo teks, footer, dan copyright. 
     brandName: 'Puspa Tours',
     // Nomor WhatsApp format internasional tanpa tanda "+", contoh: '6281234567890'.
     whatsappNumber: '6285157982669',
