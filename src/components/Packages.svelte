@@ -86,11 +86,12 @@
                   </div>
                   <span class="pb-1 text-[11px] font-semibold leading-tight text-secondary-600">per paket / mobil</span>
                 </div>
-                <p class="mt-4 text-sm leading-relaxed text-secondary-700">Rekreasi keluarga, lereng Merapi, dan sejuknya alam sekitar.</p>
+                <p class="mt-4 text-sm leading-relaxed text-secondary-700">Rekreasi keluarga, Jelajahi Borobudur, lereng Merapi, dan sejuknya alam sekitar.</p>
                 <ul class="mt-5 space-y-2.5 border-t border-secondary-200 pt-5 text-sm text-secondary-700">
-                  <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true"><use href="#i-pin"/></svg><span>Ibarbo Park</span></li>
+                  <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true"><use href="#i-pin"/></svg><span>Borobudur</span></li>
                   <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true"><use href="#i-pin"/></svg><span>Lava Tour Merapi</span></li>
                   <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true"><use href="#i-pin"/></svg><span>Bhumi Merapi</span></li>
+                  <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true"><use href="#i-pin"/></svg><span>Ibarbo Park</span></li>
                 </ul>
                 <div class="mt-auto pt-6">
                   <a
